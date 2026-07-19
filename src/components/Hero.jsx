@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowRight, Code, GraduationCap, CheckCircle, ShieldAlert } from 'lucide-react';
+import { ArrowRight, Code, ShieldCheck, Zap, Star } from 'lucide-react';
 import Hero3D from './Hero3D';
 
 export default function Hero() {
@@ -40,7 +40,9 @@ export default function Hero() {
   const handleCTA = (sectionId) => {
     const el = document.getElementById(sectionId);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+      const yOffset = -80;
+      const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      window.scrollTo({ top: y, behavior: 'smooth' });
     }
   };
 
@@ -49,7 +51,7 @@ export default function Hero() {
       minHeight: '85vh',
       display: 'flex',
       alignItems: 'center',
-      padding: '4rem 0',
+      padding: '4rem 0 3rem 0',
       position: 'relative',
       overflow: 'hidden'
     }}>
@@ -89,34 +91,34 @@ export default function Hero() {
         alignItems: 'center'
       }}>
         
-        {/* Left Side text */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-          <div style={{ display: 'inline-flex', alignSelf: 'flex-start' }}>
-            <span className="badge badge-primary" style={{ display: 'flex', gap: '0.4rem', fontSize: '0.8rem', padding: '0.4rem 1rem' }}>
+        {/* Main Content Column */}
+        <div className="hero-left-column">
+          <div className="hero-badge-wrapper">
+            <span className="badge badge-primary hero-badge" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.82rem', padding: '0.45rem 1.1rem', borderRadius: '30px', whiteSpace: 'nowrap' }}>
+              <span style={{
+                width: '8px',
+                height: '8px',
+                borderRadius: '50%',
+                backgroundColor: 'var(--primary)',
+                boxShadow: '0 0 8px var(--primary)',
+                animation: 'pulse-glow 2s infinite'
+              }} />
               <Code size={14} /> Ultimate Freelance & Project Store
             </span>
           </div>
 
-          <h1 style={{
+          <h1 className="hero-title" style={{
             fontSize: '3rem',
             lineHeight: 1.15,
             fontFamily: 'var(--font-title)',
             fontWeight: 800,
             textAlign: 'left'
           }}>
-            We Turn Ideas Into <br />
+            We Turn Ideas Into <br className="hero-title-br" />
             <span className="text-gradient">Stunning Realities</span>
           </h1>
 
-          <div style={{
-            fontSize: '1.25rem',
-            color: 'var(--text-secondary)',
-            fontWeight: 500,
-            textAlign: 'left',
-            minHeight: '2.5rem',
-            display: 'flex',
-            alignItems: 'center'
-          }}>
+          <div className="hero-typewriter">
             <span>Expert Creators for&nbsp;</span>
             <span className="text-gradient-cyan" style={{ fontWeight: 700 }}>
               {words[index].substring(0, subIndex)}
@@ -129,7 +131,12 @@ export default function Hero() {
             }}>|</span>
           </div>
 
-          <p style={{
+          {/* Mobile-only 3D visual insertion */}
+          <div className="hero-3d-mobile-wrapper">
+            <Hero3D />
+          </div>
+
+          <p className="hero-description" style={{
             color: 'var(--text-secondary)',
             fontSize: '1rem',
             textAlign: 'left',
@@ -139,55 +146,192 @@ export default function Hero() {
             Elevate your digital presence and ace your projects with our premium solutions. From high-performance web applications and result-driven marketing to fully documented academic projects, we deliver excellence from start to finish.
           </p>
 
-          <div style={{
-            display: 'flex',
-            gap: '1.2rem',
-            marginTop: '1rem',
-            flexWrap: 'wrap'
-          }}>
+          {/* Buttons placed side-by-side in one line */}
+          <div className="hero-buttons">
             <button 
               onClick={() => handleCTA('projects')}
-              className="btn btn-primary"
+              className="btn btn-primary hero-btn-primary"
             >
-              Browse Project Store <ArrowRight size={18} />
+              Browse Project Store <ArrowRight size={16} />
             </button>
             <button 
               onClick={() => handleCTA('contact')}
-              className="btn btn-secondary"
+              className="btn btn-secondary hero-btn-secondary"
             >
               Request Custom Work
             </button>
           </div>
+
+          {/* App Quick Stats Chips */}
+          <div className="hero-stats-chips">
+            <div className="stat-chip">
+              <Zap size={14} color="var(--primary)" />
+              <span>100+ Projects</span>
+            </div>
+            <div className="stat-chip">
+              <ShieldCheck size={14} color="var(--secondary)" />
+              <span>IEEE Reports</span>
+            </div>
+            <div className="stat-chip">
+              <Star size={14} color="#ffd700" />
+              <span>4.9/5 Rating</span>
+            </div>
+          </div>
         </div>
 
-        {/* Right Side Glass Card Display */}
-        <div style={{ display: 'flex', justifyContent: 'center', width: '100%', alignItems: 'center' }}>
+        {/* Right Side 3D Canvas Container (Laptop/Desktop View) */}
+        <div className="hero-3d-container" style={{ display: 'flex', justifyContent: 'center', width: '100%', alignItems: 'center' }}>
           <Hero3D />
         </div>
 
       </div>
 
       <style>{`
+        .hero-left-column {
+          display: flex;
+          flex-direction: column;
+          gap: 1.5rem;
+          align-items: flex-start;
+          text-align: left;
+        }
+        .hero-badge-wrapper {
+          display: inline-flex;
+        }
+        .hero-typewriter {
+          font-size: 1.25rem;
+          color: var(--text-secondary);
+          font-weight: 500;
+          text-align: left;
+          min-height: 2.5rem;
+          display: flex;
+          align-items: center;
+          flex-wrap: wrap;
+        }
+        .hero-buttons {
+          display: flex;
+          gap: 1rem;
+          margin-top: 0.5rem;
+          flex-wrap: nowrap;
+          width: 100%;
+        }
+        .hero-3d-mobile-wrapper {
+          display: none;
+          width: 100%;
+        }
+        .hero-stats-chips {
+          display: flex;
+          gap: 0.8rem;
+          margin-top: 0.8rem;
+          flex-wrap: wrap;
+        }
+        .stat-chip {
+          display: flex;
+          align-items: center;
+          gap: 0.4rem;
+          background: rgba(255, 255, 255, 0.03);
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          padding: 0.4rem 0.85rem;
+          border-radius: 20px;
+          font-size: 0.82rem;
+          color: var(--text-secondary);
+          backdrop-filter: blur(10px);
+        }
+
+        /* Laptop / Desktop View (min-width: 993px): 100% untouched */
+        @media (min-width: 993px) {
+          .hero-3d-container {
+            display: flex !important;
+          }
+          .hero-3d-mobile-wrapper {
+            display: none !important;
+          }
+        }
+
+        /* Mobile & Tablet View (max-width: 992px) */
         @media (max-width: 992px) {
           .hero-grid {
             grid-template-columns: 1fr !important;
-            text-align: center;
-            gap: 3rem !important;
+            gap: 1.5rem !important;
           }
-          .hero-grid h1 {
-            text-align: center !important;
-            font-size: 2.8rem !important;
-          }
-          .hero-grid p {
-            margin: 0 auto !important;
-            text-align: center !important;
-          }
-          .hero-grid div {
+          .hero-left-column {
             align-items: center !important;
             text-align: center !important;
+            width: 100%;
           }
-          .hero-grid span {
-            align-self: center !important;
+          .hero-badge-wrapper {
+            display: flex !important;
+            justify-content: center !important;
+            width: 100% !important;
+            margin: 0 auto !important;
+          }
+          .hero-title {
+            text-align: center !important;
+            font-size: clamp(2.1rem, 6.5vw, 2.7rem) !important;
+          }
+          .hero-description,
+          .hero-typewriter {
+            text-align: center !important;
+            justify-content: center !important;
+          }
+          .hero-typewriter {
+            font-size: 1.1rem !important;
+            min-height: 2.2rem;
+          }
+          .hero-3d-container {
+            display: none !important;
+          }
+          .hero-3d-mobile-wrapper {
+            display: flex !important;
+            justify-content: center;
+            align-items: center;
+            margin: 0.2rem 0;
+          }
+          .hero-buttons {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            justify-content: center !important;
+            align-items: center !important;
+            gap: 0.6rem !important;
+            width: 100% !important;
+          }
+          .hero-buttons .btn {
+            flex: 1 1 0px !important;
+            width: auto !important;
+            max-width: 50% !important;
+            padding: 0.75rem 0.4rem !important;
+            font-size: clamp(0.72rem, 3vw, 0.88rem) !important;
+            white-space: nowrap !important;
+            justify-content: center !important;
+            text-align: center !important;
+          }
+          .hero-stats-chips {
+            justify-content: center !important;
+            margin-top: 0.4rem;
+          }
+        }
+
+        @media (max-width: 576px) {
+          #hero {
+            padding: 2.2rem 0 2rem 0 !important;
+          }
+          .hero-left-column {
+            gap: 1.1rem !important;
+          }
+          .hero-title-br {
+            display: none;
+          }
+          .hero-title {
+            font-size: 2.1rem !important;
+            line-height: 1.25 !important;
+          }
+          .hero-description {
+            font-size: 0.92rem !important;
+            line-height: 1.6 !important;
+          }
+          .stat-chip {
+            font-size: 0.78rem;
+            padding: 0.35rem 0.7rem;
           }
         }
       `}</style>

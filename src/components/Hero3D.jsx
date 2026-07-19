@@ -30,15 +30,33 @@ function AnimatedSphere() {
 
 export default function Hero3D() {
   return (
-    <div style={{ width: '100%', height: '500px', position: 'relative' }}>
+    <div className="hero-3d-wrapper">
       <Canvas camera={{ position: [0, 0, 6], fov: 45 }}>
         <ambientLight intensity={0.5} />
         <directionalLight position={[10, 10, 5]} intensity={1} />
         <directionalLight position={[-10, -10, -5]} intensity={0.5} color="#9d4edf" />
         <AnimatedSphere />
         <Environment preset="city" />
-        <OrbitControls enableZoom={false} autoRotate autoRotateSpeed={0.5} />
+        <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={0.5} />
       </Canvas>
+      <style>{`
+        .hero-3d-wrapper {
+          width: 100%;
+          height: 500px;
+          position: relative;
+          touch-action: pan-y;
+        }
+        @media (max-width: 992px) {
+          .hero-3d-wrapper {
+            height: 320px;
+          }
+        }
+        @media (max-width: 576px) {
+          .hero-3d-wrapper {
+            height: 250px;
+          }
+        }
+      `}</style>
     </div>
   );
 }
